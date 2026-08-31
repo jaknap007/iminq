@@ -111,38 +111,32 @@
 
     /* ── IMPACT / ACHIEVEMENTS ── */
     .impact {
-      position: relative; overflow: hidden;
-      background: var(--dark); color: white;
-    }
-    .impact-bg {
-      position: absolute; inset: 0;
-      background-image: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=80');
-      background-size: cover; background-position: center;
-      opacity: 0.12;
+      background: var(--green-pale);
+      border-top: 1px solid var(--green-border);
+      border-bottom: 1px solid var(--green-border);
     }
     .impact-inner {
-      position: relative; z-index: 1;
       max-width: 1100px; margin: 0 auto; padding: 80px 24px;
     }
     .impact-header { margin-bottom: 56px; }
-    .impact-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--orange); margin-bottom: 12px; }
-    .impact-header h2 { color: white; margin-bottom: 12px; }
-    .impact-header p { color: rgba(255,255,255,0.55); font-size: 0.97rem; max-width: 460px; line-height: 1.7; }
+    .impact-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--green); margin-bottom: 12px; }
+    .impact-header h2 { color: var(--dark); margin-bottom: 12px; }
+    .impact-header p { color: var(--muted); font-size: 0.97rem; max-width: 460px; line-height: 1.7; }
 
-    .impact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0; }
+    .impact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
     .impact-card {
-      padding: 36px 28px;
-      border-right: 1px solid rgba(255,255,255,0.08);
-      border-top: 1px solid rgba(255,255,255,0.08);
+      background: var(--white);
+      border: 1px solid var(--green-border);
+      border-radius: 14px;
+      padding: 32px 24px;
     }
-    .impact-card:last-child { border-right: none; }
     .impact-icon { font-size: 1.8rem; margin-bottom: 16px; }
     .impact-title {
-      font-size: 1.25rem; font-weight: 800; letter-spacing: -0.5px;
-      color: white; line-height: 1.2; margin-bottom: 8px;
+      font-size: 1.05rem; font-weight: 800; letter-spacing: -0.3px;
+      color: var(--dark); line-height: 1.2; margin-bottom: 8px;
     }
     .impact-title span { color: var(--orange); }
-    .impact-desc { font-size: 0.83rem; color: rgba(255,255,255,0.5); line-height: 1.65; }
+    .impact-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.65; }
 
     /* ── HOW IT WORKS ── */
     .hiw-wrap {
@@ -234,8 +228,6 @@
       .stats { flex-wrap: wrap; }
       .stat { max-width: 50%; border-bottom: 1px solid var(--border); }
       .impact-grid { grid-template-columns: 1fr 1fr; }
-      .impact-card { border-right: none; }
-      .impact-card:nth-child(odd) { border-right: 1px solid rgba(255,255,255,0.08); }
     }
   </style>
 </head>
@@ -282,7 +274,6 @@
 
 <!-- IMPACT / ACHIEVEMENTS -->
 <section class="impact">
-  <div class="impact-bg"></div>
   <div class="impact-inner">
     <div class="impact-header">
       <div class="impact-label">Real-World Impact</div>
@@ -345,7 +336,7 @@
         <div class="step-num">3</div>
         <div>
           <h3>Pay Instantly</h3>
-          <p>Pay online via UPI, card, or wallet — or choose to pay at the counter. No awkward waiting for the bill.</p>
+          <p>Pay directly with cash at the counter — no awkward waiting for the bill. Online payment via UPI and card is coming soon in the app.</p>
         </div>
       </div>
       <div class="step">
@@ -412,7 +403,7 @@
       <div class="feature">
         <div class="feature-icon">💳</div>
         <h4>Flexible Payments</h4>
-        <p>Razorpay, UPI, or cash. Let guests pay how they prefer.</p>
+        <p>Direct cash payments supported today, with online UPI and card payments coming soon in the app.</p>
       </div>
       <div class="feature">
         <div class="feature-icon">🔄</div>
@@ -427,7 +418,7 @@
       <div class="feature">
         <div class="feature-icon">👨‍🍳</div>
         <h4>Staff App</h4>
-        <p>Kitchen and service roles each get a tailored view to stay focused and efficient.</p>
+        <p>Fully cloud-based — runs on iOS and Android, phones and tablets. Kitchen and service roles each get a tailored view to stay focused and efficient.</p>
       </div>
       <div class="feature">
         <div class="feature-icon">📊</div>
