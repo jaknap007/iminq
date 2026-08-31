@@ -143,6 +143,40 @@
     .role-card ul li { font-size: 0.82rem; color: var(--mid); display: flex; gap: 10px; line-height: 1.5; }
     .role-card ul li::before { content: '✓'; color: var(--green); font-weight: 700; flex-shrink: 0; }
 
+    /* ── FEATURES CHECKLIST ── */
+    .features-check { background: var(--white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .features-check .inner { max-width: 1100px; margin: 0 auto; padding: 80px 24px; }
+    .check-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 40px; }
+    .check-item {
+      display: flex; gap: 12px; align-items: flex-start;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .check-item .mark { color: var(--green); font-weight: 800; flex-shrink: 0; font-size: 1rem; }
+    .check-item p { font-size: 0.87rem; color: var(--mid); line-height: 1.5; }
+    .check-item p strong { color: var(--dark); }
+
+    /* ── PRICING ── */
+    .pricing-section { max-width: 1100px; margin: 0 auto; padding: 80px 24px; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 48px; }
+    .price-card {
+      background: var(--white); border: 1px solid var(--border); border-radius: 18px;
+      padding: 36px 28px; text-align: center; position: relative;
+    }
+    .price-card.highlight { border-color: var(--green); box-shadow: 0 16px 48px rgba(27,94,59,0.12); }
+    .price-badge {
+      position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+      background: var(--green); color: white; font-size: 0.7rem; font-weight: 700;
+      padding: 5px 14px; border-radius: 100px; letter-spacing: 0.5px; white-space: nowrap;
+    }
+    .price-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; }
+    .price-card .price { font-size: 2.4rem; font-weight: 800; color: var(--dark); margin: 12px 0 4px; }
+    .price-card .price span { font-size: 0.95rem; font-weight: 600; color: var(--muted); }
+    .price-card .price-note { font-size: 0.82rem; color: var(--muted); margin-bottom: 24px; }
+    .price-card ul { list-style: none; display: flex; flex-direction: column; gap: 10px; text-align: left; }
+    .price-card ul li { font-size: 0.85rem; color: var(--mid); }
+    .pricing-note { text-align: center; font-size: 0.85rem; color: var(--muted); margin-top: 32px; }
+
     /* ── SETUP ── */
     .setup-section { max-width: 1100px; margin: 0 auto; padding: 80px 24px; }
     .setup-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0; margin-top: 48px; }
@@ -285,7 +319,7 @@
         <div class="benefit-icon">💳</div>
         <div>
           <h4>Multiple payment options</h4>
-          <p>Razorpay, UPI, or cash. Guests pay at the table or at the counter — whichever you prefer.</p>
+          <p>Direct cash payments at the table or counter, supported today. Online UPI and card payments are coming soon in the app.</p>
         </div>
       </div>
       <div class="benefit">
@@ -361,6 +395,58 @@
       />
     </div>
   </div>
+</div>
+
+<!-- FEATURES CHECKLIST -->
+<div class="features-check">
+  <div class="inner">
+    <div class="section-label">What's Included</div>
+    <h2>Everything you need to run service</h2>
+    <p class="section-sub">One platform, no add-ons to buy separately.</p>
+    <div class="check-grid">
+      <div class="check-item"><span class="mark">&#10003;</span><p><strong>Unlimited orders &amp; menu items</strong> — no caps as you grow</p></div>
+      <div class="check-item"><span class="mark">&#10003;</span><p><strong>Unlimited staff accounts</strong> — add your whole team at no extra cost</p></div>
+      <div class="check-item"><span class="mark">&#10003;</span><p><strong>Fully cloud-based</strong> — works on iOS &amp; Android, phones and tablets</p></div>
+      <div class="check-item"><span class="mark">&#10003;</span><p><strong>KOT thermal printing</strong> — Bluetooth, USB, or network printers</p></div>
+      <div class="check-item"><span class="mark">&#10003;</span><p><strong>QR menu &amp; QR ordering</strong> — per-table codes, no app needed for guests</p></div>
+      <div class="check-item"><span class="mark">&#10003;</span><p><strong>Bill printing with GST</strong> — compliant, itemised receipts</p></div>
+      <div class="check-item"><span class="mark">&#10003;</span><p><strong>Basic inventory tracking</strong> — mark items sold out automatically</p></div>
+      <div class="check-item"><span class="mark">&#10003;</span><p><strong>Daily sales reports</strong> — know your numbers every night</p></div>
+      <div class="check-item"><span class="mark">&#10003;</span><p><strong>Email order status updates</strong> — guests get notified as their order progresses</p></div>
+      <div class="check-item"><span class="mark">&#10003;</span><p><strong>Direct payment, no gateway fees</strong> — guests pay you directly by cash at the counter or table today</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- PRICING -->
+<div class="pricing-section">
+  <div class="section-label">Pricing</div>
+  <h2>Simple, transparent pricing</h2>
+  <p class="section-sub">Pick whichever fits how you run your restaurant — switch anytime.</p>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <h3>Fixed Monthly</h3>
+      <div class="price">&#8377;1,500<span>/month</span></div>
+      <div class="price-note">Flat fee, unlimited orders</div>
+      <ul>
+        <li>&#10003; No per-order charges, ever</li>
+        <li>&#10003; Best for high order volume</li>
+        <li>&#10003; All features included</li>
+      </ul>
+    </div>
+    <div class="price-card highlight">
+      <div class="price-badge">Pay As You Go</div>
+      <h3>Usage-Based</h3>
+      <div class="price">&#8377;1<span>/order</span></div>
+      <div class="price-note">No monthly fee — pay only for what you use</div>
+      <ul>
+        <li>&#10003; Zero cost on days with no orders</li>
+        <li>&#10003; Best for lower or seasonal volume</li>
+        <li>&#10003; All features included</li>
+      </ul>
+    </div>
+  </div>
+  <p class="pricing-note">No setup fees. No long-term contracts. Guests pay you directly at the counter or table — no payment gateway cut.</p>
 </div>
 
 <!-- SETUP -->
