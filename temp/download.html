@@ -6,7 +6,8 @@
   <title>Download iminq — Staff &amp; Customer Apps</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230F172A'/><text x='4' y='24' font-family='Arial Black,sans-serif' font-weight='900' font-size='22' fill='%23F97316'>i</text><text x='13' y='24' font-family='Arial Black,sans-serif' font-weight='900' font-size='22' fill='%234ADE80'>q</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="common.css" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -25,10 +26,13 @@
       --border:      #E2E8F0;
     }
 
-    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--dark); line-height: 1.6; }
+    body {
+      font-family: 'Inter', 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Noto Sans Kannada', sans-serif;
+      background: var(--bg); color: var(--dark); line-height: 1.6;
+    }
 
     nav {
-      position: sticky; top: 0; z-index: 100;
+      position: sticky; top: 56px; z-index: 100;
       background: rgba(255,255,255,0.97); backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       padding: 0 32px; display: flex; align-items: center; justify-content: space-between; height: 64px;
@@ -159,25 +163,40 @@
       .compare-grid { grid-template-columns: 1fr; }
       .compare-cell:nth-child(even) { border-left: none; }
       .compare-header.cust-h { border-left: none; }
+      nav { position: static; }
     }
   </style>
 </head>
 <body>
 
+<div class="lang-bar">
+  <div class="lang-bar-inner">
+    <span class="lang-bar-label">🌐 <span data-i18n="common.langBarLabel">Language</span>:</span>
+    <div class="lang-options">
+      <button class="lang-btn" data-lang="en">English</button>
+      <button class="lang-btn" data-lang="hi">हिंदी</button>
+      <button class="lang-btn" data-lang="te">తెలుగు</button>
+      <button class="lang-btn" data-lang="kn">ಕನ್ನಡ</button>
+      <button class="lang-btn" data-lang="mr">मराठी</button>
+    </div>
+  </div>
+</div>
+
 <nav>
   <a class="logo" href="index.html"><span class="li">i</span><span class="lm">m</span><span class="lin">in</span><span class="lq">q</span></a>
   <ul>
-    <li><a href="for-restaurants.html">For Restaurants</a></li>
-    <li><a href="for-customers.html">For Customers</a></li>
-    <li><a href="download.html" class="nav-cta">Get the App</a></li>
+    <li><a href="for-restaurants.html" data-i18n="common.navRestaurants">For Restaurants</a></li>
+    <li><a href="for-customers.html" data-i18n="common.navCustomers">For Customers</a></li>
+    <li><a href="contact.html" data-i18n="common.navContact">Contact</a></li>
+    <li><a href="download.html" class="nav-cta" data-i18n="common.navGetApp">Get the App</a></li>
   </ul>
 </nav>
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-badge">Free to Download</div>
-  <h1>Two apps. <em>One seamless</em> experience.</h1>
-  <p class="hero-sub">
+  <div class="hero-badge" data-i18n="download.heroBadge">Free to Download</div>
+  <h1><span data-i18n="download.heroTitle1">Two apps. </span><em data-i18n="download.heroTitleEm">One seamless</em><span data-i18n="download.heroTitle2"> experience.</span></h1>
+  <p class="hero-sub" data-i18n="download.heroSub">
     The iminq Staff App for your team, and the iminq Customer App for your guests —
     both free, both real-time, both built to make every service run smoothly.
   </p>
@@ -187,23 +206,23 @@
 <div class="apps">
   <div class="app-card staff">
     <div class="app-icon">👨‍🍳</div>
-    <div class="for">For Restaurant Teams</div>
-    <h2>Staff App</h2>
-    <p>Manage orders, update kitchen status, handle payments, and run your floor from a single app.</p>
+    <div class="for" data-i18n="download.staffFor">For Restaurant Teams</div>
+    <h2 data-i18n="download.staffH2">Staff App</h2>
+    <p data-i18n="download.staffP">Manage orders, update kitchen status, handle payments, and run your floor from a single app.</p>
     <div class="store-buttons">
       <a href="#" class="store-btn">
         <div class="store-btn-icon">🍏</div>
         <div class="store-btn-text">
-          <span class="sub">Download on the</span>
-          <span class="main">App Store</span>
+          <span class="sub" data-i18n="download.storeAppSub">Download on the</span>
+          <span class="main" data-i18n="download.storeAppMain">App Store</span>
         </div>
       </a>
-      <div class="or-divider">— or —</div>
+      <div class="or-divider" data-i18n="download.orDivider">— or —</div>
       <a href="#" class="store-btn">
         <div class="store-btn-icon">🤖</div>
         <div class="store-btn-text">
-          <span class="sub">Get it on</span>
-          <span class="main">Google Play</span>
+          <span class="sub" data-i18n="download.storePlaySub">Get it on</span>
+          <span class="main" data-i18n="download.storePlayMain">Google Play</span>
         </div>
       </a>
     </div>
@@ -211,23 +230,23 @@
 
   <div class="app-card customer">
     <div class="app-icon">🛍️</div>
-    <div class="for">For Restaurant Guests</div>
-    <h2>Customer App</h2>
-    <p>Browse menus, place orders, pay in seconds, and track your food live — at any iminq restaurant.</p>
+    <div class="for" data-i18n="download.custFor">For Restaurant Guests</div>
+    <h2 data-i18n="download.custH2">Customer App</h2>
+    <p data-i18n="download.custP">Browse menus, place orders, pay in seconds, and track your food live — at any iminq restaurant.</p>
     <div class="store-buttons">
       <a href="#" class="store-btn">
         <div class="store-btn-icon">🍏</div>
         <div class="store-btn-text">
-          <span class="sub">Download on the</span>
-          <span class="main">App Store</span>
+          <span class="sub" data-i18n="download.storeAppSub">Download on the</span>
+          <span class="main" data-i18n="download.storeAppMain">App Store</span>
         </div>
       </a>
-      <div class="or-divider">— or —</div>
+      <div class="or-divider" data-i18n="download.orDivider">— or —</div>
       <a href="#" class="store-btn">
         <div class="store-btn-icon">🤖</div>
         <div class="store-btn-text">
-          <span class="sub">Get it on</span>
-          <span class="main">Google Play</span>
+          <span class="sub" data-i18n="download.storePlaySub">Get it on</span>
+          <span class="main" data-i18n="download.storePlayMain">Google Play</span>
         </div>
       </a>
     </div>
@@ -239,60 +258,64 @@
   <div class="info-note">
     <div class="info-note-icon">💡</div>
     <div>
-      <h4>Guests don't need to install anything</h4>
-      <p>Any iminq restaurant's menu opens directly in the phone browser after scanning the table QR code — no install, no sign-up. The Customer App is optional but adds order history, faster reordering, and live push notifications.</p>
+      <h4 data-i18n="download.infoNoteH4">Guests don't need to install anything</h4>
+      <p data-i18n="download.infoNoteP">Any iminq restaurant's menu opens directly in the phone browser after scanning the table QR code — no install, no sign-up. The Customer App is optional but adds order history, faster reordering, and live push notifications.</p>
     </div>
   </div>
 </div>
 
 <!-- COMPARISON -->
 <div class="compare">
-  <h2>What's in each app?</h2>
-  <p class="compare-sub">A quick look at what each app does for its users.</p>
+  <h2 data-i18n="download.compareH2">What's in each app?</h2>
+  <p class="compare-sub" data-i18n="download.compareSub">A quick look at what each app does for its users.</p>
   <div class="compare-grid">
-    <div class="compare-header staff-h">Staff App</div>
-    <div class="compare-header cust-h">Customer App</div>
+    <div class="compare-header staff-h" data-i18n="download.compareStaffHeader">Staff App</div>
+    <div class="compare-header cust-h" data-i18n="download.compareCustHeader">Customer App</div>
 
-    <div class="compare-cell"><span class="check-green">✓</span> Receive &amp; manage live orders</div>
-    <div class="compare-cell"><span class="check-orange">✓</span> Browse live restaurant menus</div>
+    <div class="compare-cell"><span class="check-green">✓</span> <span data-i18n="download.staffFeature1">Receive &amp; manage live orders</span></div>
+    <div class="compare-cell"><span class="check-orange">✓</span> <span data-i18n="download.custFeature1">Browse live restaurant menus</span></div>
 
-    <div class="compare-cell"><span class="check-green">✓</span> Kitchen display — mark items ready</div>
-    <div class="compare-cell"><span class="check-orange">✓</span> Place orders without a waiter</div>
+    <div class="compare-cell"><span class="check-green">✓</span> <span data-i18n="download.staffFeature2">Kitchen display — mark items ready</span></div>
+    <div class="compare-cell"><span class="check-orange">✓</span> <span data-i18n="download.custFeature2">Place orders without a waiter</span></div>
 
-    <div class="compare-cell"><span class="check-green">✓</span> Update order status in real-time</div>
-    <div class="compare-cell"><span class="check-orange">✓</span> Live order status tracking</div>
+    <div class="compare-cell"><span class="check-green">✓</span> <span data-i18n="download.staffFeature3">Update order status in real-time</span></div>
+    <div class="compare-cell"><span class="check-orange">✓</span> <span data-i18n="download.custFeature3">Live order status tracking</span></div>
 
-    <div class="compare-cell"><span class="check-green">✓</span> Process payments &amp; collect cash</div>
-    <div class="compare-cell"><span class="check-orange">✓</span> Pay directly with cash (UPI &amp; card coming soon)</div>
+    <div class="compare-cell"><span class="check-green">✓</span> <span data-i18n="download.staffFeature4">Process payments &amp; collect cash</span></div>
+    <div class="compare-cell"><span class="check-orange">✓</span> <span data-i18n="download.custFeature4">Pay directly with cash (UPI &amp; card coming soon)</span></div>
 
-    <div class="compare-cell"><span class="check-green">✓</span> Multi-role access (owner / kitchen / service)</div>
-    <div class="compare-cell"><span class="check-orange">✓</span> Order history &amp; past visits</div>
+    <div class="compare-cell"><span class="check-green">✓</span> <span data-i18n="download.staffFeature5">Multi-role access (owner / kitchen / service)</span></div>
+    <div class="compare-cell"><span class="check-orange">✓</span> <span data-i18n="download.custFeature5">Order history &amp; past visits</span></div>
 
-    <div class="compare-cell last"><span class="check-green">✓</span> Menu management &amp; instant updates</div>
-    <div class="compare-cell last"><span class="check-orange">✓</span> Reorder favourites with one tap</div>
+    <div class="compare-cell last"><span class="check-green">✓</span> <span data-i18n="download.staffFeature6">Menu management &amp; instant updates</span></div>
+    <div class="compare-cell last"><span class="check-orange">✓</span> <span data-i18n="download.custFeature6">Reorder favourites with one tap</span></div>
   </div>
 </div>
 
 <!-- CTA -->
 <section class="cta-section">
-  <h2>Ready to get started?</h2>
-  <p>Download iminq for free and transform the way your restaurant handles orders and service.</p>
+  <h2 data-i18n="download.ctaH2">Ready to get started?</h2>
+  <p data-i18n="download.ctaP">Download iminq for free and transform the way your restaurant handles orders and service.</p>
   <div class="btn-group">
-    <a href="#" class="btn btn-white">Staff App — Download</a>
-    <a href="#" class="btn btn-outline">Customer App — Download</a>
+    <a href="#" class="btn btn-white" data-i18n="download.ctaBtn1">Staff App — Download</a>
+    <a href="#" class="btn btn-outline" data-i18n="download.ctaBtn2">Customer App — Download</a>
   </div>
 </section>
 
 <footer>
   <div class="footer-logo"><span class="li">i</span><span class="lm">m</span><span class="lin">in</span><span class="lq">q</span></div>
   <div>
-    <a href="index.html">Home</a>
-    <a href="for-restaurants.html">Restaurants</a>
-    <a href="for-customers.html">Customers</a>
-    <a href="download.html">Download</a>
+    <a href="index.html" data-i18n="common.footerHome">Home</a>
+    <a href="for-restaurants.html" data-i18n="common.footerRestaurants">Restaurants</a>
+    <a href="for-customers.html" data-i18n="common.footerCustomers">Customers</a>
+    <a href="download.html" data-i18n="common.footerDownload">Download</a>
+    <a href="contact.html" data-i18n="common.navContact">Contact</a>
   </div>
-  <p style="margin-top:20px">&copy; 2025 iminq. All rights reserved.</p>
+  <p style="margin-top:20px" data-i18n="common.footerCopyright">&copy; 2025 iminq. All rights reserved.</p>
 </footer>
+
+<script src="i18n-data.js"></script>
+<script src="i18n.js"></script>
 
 </body>
 </html>

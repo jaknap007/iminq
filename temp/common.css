@@ -1,0 +1,31 @@
+/*
+ * Shared CSS for chrome that's identical across every marketing page —
+ * currently just the language bar. Linked the same way i18n.js/i18n-data.js
+ * are (one file, five <link> includes) instead of pasting these rules into
+ * each page's inline <style> block. Relies on each page's own :root tokens
+ * (--dark, --white, --orange, --border) already being defined before this
+ * loads.
+ */
+
+.lang-bar {
+  position: sticky; top: 0; z-index: 101;
+  background: var(--dark); color: var(--white);
+  padding: 8px 16px; display: flex; justify-content: center;
+}
+.lang-bar-inner {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center;
+  max-width: 1100px; width: 100%;
+}
+.lang-bar-label { font-size: 0.82rem; font-weight: 600; opacity: 0.85; margin-right: 2px; }
+.lang-options { display: flex; gap: 6px; flex-wrap: wrap; }
+.lang-btn {
+  background: rgba(255,255,255,0.08); color: var(--white); border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 8px; padding: 8px 14px; font-size: 0.86rem; font-weight: 600;
+  cursor: pointer; min-height: 40px; transition: background 0.15s, border-color 0.15s;
+}
+.lang-btn:hover { background: rgba(255,255,255,0.18); }
+.lang-btn.active { background: var(--orange); border-color: var(--orange); color: var(--white); }
+
+@media (max-width: 640px) {
+  .lang-bar-inner { justify-content: flex-start; }
+}

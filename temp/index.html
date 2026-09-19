@@ -6,7 +6,8 @@
   <title>iminq — Contactless Restaurant Ordering</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230F172A'/><text x='4' y='24' font-family='Arial Black,sans-serif' font-weight='900' font-size='22' fill='%23F97316'>i</text><text x='13' y='24' font-family='Arial Black,sans-serif' font-weight='900' font-size='22' fill='%234ADE80'>q</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="common.css" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -25,11 +26,14 @@
       --border:       #E2E8F0;
     }
 
-    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--dark); line-height: 1.6; }
+    body {
+      font-family: 'Inter', 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Noto Sans Kannada', sans-serif;
+      background: var(--bg); color: var(--dark); line-height: 1.6;
+    }
 
     /* ── NAV ── */
     nav {
-      position: sticky; top: 0; z-index: 100;
+      position: sticky; top: 56px; z-index: 100;
       background: rgba(255,255,255,0.97); backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       padding: 0 40px; display: flex; align-items: center; justify-content: space-between; height: 64px;
@@ -60,8 +64,8 @@
       display: inline-flex; align-items: center; gap: 8px;
       background: var(--green-pale); color: var(--green);
       border: 1px solid var(--green-border);
-      padding: 6px 16px; border-radius: 100px; font-size: 0.8rem; font-weight: 600;
-      margin-bottom: 28px; width: fit-content; letter-spacing: 0.3px;
+      padding: 9px 20px; border-radius: 100px; font-size: 0.98rem; font-weight: 700;
+      margin-bottom: 28px; width: fit-content; letter-spacing: 0.2px;
     }
     .hero-badge::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
     h1 {
@@ -159,29 +163,6 @@
     .step h3 { font-size: 0.93rem; font-weight: 700; margin-bottom: 4px; }
     .step p { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
 
-    /* ── AUDIENCE ── */
-    .audience { background: var(--white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .audience .inner { max-width: 1100px; margin: 0 auto; padding: 80px 24px; }
-    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 48px; }
-    .card {
-      border-radius: 18px; text-decoration: none; color: inherit; display: block;
-      overflow: hidden; border: 1px solid var(--border); background: var(--white);
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,0.1); }
-    .card-img { height: 200px; overflow: hidden; }
-    .card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
-    .card:hover .card-img img { transform: scale(1.04); }
-    .card-body { padding: 28px 28px 32px; border-top: 3px solid transparent; }
-    .card-restaurant .card-body { border-top-color: var(--green); }
-    .card-customer  .card-body { border-top-color: var(--orange); }
-    .card-icon { font-size: 1.6rem; margin-bottom: 12px; }
-    .card h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 8px; color: var(--dark); }
-    .card p { font-size: 0.87rem; color: var(--muted); line-height: 1.72; margin-bottom: 18px; }
-    .card-link { font-weight: 700; font-size: 0.86rem; }
-    .card-restaurant .card-link { color: var(--green); }
-    .card-customer  .card-link { color: var(--orange-dark); }
-
     /* ── FEATURES ── */
     .features-section { padding: 80px 24px; }
     .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-top: 48px; }
@@ -228,39 +209,55 @@
       .stats { flex-wrap: wrap; }
       .stat { max-width: 50%; border-bottom: 1px solid var(--border); }
       .impact-grid { grid-template-columns: 1fr 1fr; }
+      nav { position: static; }
     }
   </style>
 </head>
 <body>
 
+<div class="lang-bar">
+  <div class="lang-bar-inner">
+    <span class="lang-bar-label">🌐 <span data-i18n="common.langBarLabel">Language</span>:</span>
+    <div class="lang-options">
+      <button class="lang-btn" data-lang="en">English</button>
+      <button class="lang-btn" data-lang="hi">हिंदी</button>
+      <button class="lang-btn" data-lang="te">తెలుగు</button>
+      <button class="lang-btn" data-lang="kn">ಕನ್ನಡ</button>
+      <button class="lang-btn" data-lang="mr">मराठी</button>
+    </div>
+  </div>
+</div>
+
 <!-- NAV -->
 <nav>
   <a class="logo" href="index.html"><span class="li">i</span><span class="lm">m</span><span class="lin">in</span><span class="lq">q</span></a>
   <ul>
-    <li><a href="for-restaurants.html">For Restaurants</a></li>
-    <li><a href="for-customers.html">For Customers</a></li>
-    <li><a href="download.html" class="nav-cta">Get the App</a></li>
+    <li><a href="for-restaurants.html" data-i18n="common.navRestaurants">For Restaurants</a></li>
+    <li><a href="for-customers.html" data-i18n="common.navCustomers">For Customers</a></li>
+    <li><a href="contact.html" data-i18n="common.navContact">Contact</a></li>
+    <li><a href="download.html" class="nav-cta" data-i18n="common.navGetApp">Get the App</a></li>
   </ul>
 </nav>
 
 <!-- HERO — split layout -->
 <section class="hero">
   <div class="hero-content">
-    <div class="hero-badge">QR-Based Contactless Ordering</div>
-    <h1>Making restaurants <em>smarter</em></h1>
+    <div class="hero-badge" data-i18n="index.heroBadge">Cloud POS with QR Ordering</div>
+    <h1><span data-i18n="index.heroTitle1">Making restaurants </span><em data-i18n="index.heroTitle2">smarter</em></h1>
     <div class="hero-pills">
-      <span>Faster service</span>
-      <span>Less waiting</span>
-      <span>Happier guests</span>
+      <span data-i18n="index.pill1">Faster service</span>
+      <span data-i18n="index.pill2">Less waiting</span>
+      <span data-i18n="index.pill3">Zero commission</span>
     </div>
-    <p class="hero-sub">
-      iminq puts your menu in every guest's hands the moment they sit down.
-      They order at their pace, pay without fuss, and your team delivers — even during the busiest hours.
+    <p class="hero-sub" data-i18n="index.heroSub">
+      iminq puts your menu in every guest's hands the moment they're ready to order — whether that's a
+      table, a counter, or a truck window. They order at their own pace, you keep every rupee of the bill,
+      and your team just delivers.
     </p>
     <div class="btn-group">
-      <a href="for-restaurants.html" class="btn btn-primary">For Restaurants &rarr;</a>
-      <a href="for-customers.html" class="btn btn-secondary">For Customers</a>
-      <a href="download.html" class="btn btn-accent">Download App</a>
+      <a href="for-restaurants.html" class="btn btn-primary" data-i18n="index.btnForRestaurants">For Restaurants &rarr;</a>
+      <a href="for-customers.html" class="btn btn-secondary" data-i18n="index.btnForCustomers">For Customers</a>
+      <a href="download.html" class="btn btn-accent" data-i18n="index.btnDownload">Download App</a>
     </div>
   </div>
   <div class="hero-image">
@@ -276,30 +273,40 @@
 <section class="impact">
   <div class="impact-inner">
     <div class="impact-header">
-      <div class="impact-label">Real-World Impact</div>
-      <h2>What iminq actually changes</h2>
-      <p>Not just technology — measurable improvements your guests feel and your team sees every shift.</p>
+      <div class="impact-label" data-i18n="index.impactLabel">Real-World Impact</div>
+      <h2 data-i18n="index.impactH2">What iminq actually changes</h2>
+      <p data-i18n="index.impactIntro">Not just technology — measurable improvements your guests feel and your team sees every shift.</p>
     </div>
     <div class="impact-grid">
       <div class="impact-card">
         <div class="impact-icon">📲</div>
-        <div class="impact-title">Easy Menu Access</div>
-        <div class="impact-desc">Guests scan a QR code and your full live menu opens in seconds — no app install, no printed card, no staff needed.</div>
+        <div class="impact-title" data-i18n="index.impact1Title">Easy Menu Access</div>
+        <div class="impact-desc" data-i18n="index.impact1Desc">Guests scan a QR code and your full live menu opens in seconds — no app install, no printed card, no staff needed.</div>
       </div>
       <div class="impact-card">
         <div class="impact-icon">⏳</div>
-        <div class="impact-title">Reduced Waiting</div>
-        <div class="impact-desc">Guests order the moment they're ready. No hovering for a waiter, no frustrating delays — even during the busiest hours.</div>
+        <div class="impact-title" data-i18n="index.impact2Title">Reduced Waiting</div>
+        <div class="impact-desc" data-i18n="index.impact2Desc">Guests order the moment they're ready — no bottleneck at the counter during a weekend rush, so a full house doesn't mean turning walk-ins away.</div>
       </div>
       <div class="impact-card">
         <div class="impact-icon">🚀</div>
-        <div class="impact-title"><span>&lt;30 Min</span> Setup</div>
-        <div class="impact-desc">Upload your menu, print your QR codes, go live. Zero hardware, zero installation, zero IT team needed.</div>
+        <div class="impact-title"><span data-i18n="index.impact3TitleNum">&lt;30 Min</span><span data-i18n="index.impact3TitleRest"> Setup</span></div>
+        <div class="impact-desc" data-i18n="index.impact3Desc">Upload your menu, print your QR codes, go live. No installation, no IT team, no waiting around.</div>
       </div>
       <div class="impact-card">
         <div class="impact-icon">🔔</div>
-        <div class="impact-title">Real-Time Tracking</div>
-        <div class="impact-desc">Orders reach the kitchen the instant they're placed. Guests track their food live — staff always know what's next.</div>
+        <div class="impact-title" data-i18n="index.impact4Title">Live Tracking</div>
+        <div class="impact-desc" data-i18n="index.impact4Desc">Orders reach the kitchen the instant they're placed. Guests track their food live — staff always know what's next.</div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-icon">🧾</div>
+        <div class="impact-title" data-i18n="index.impact5Title">No Commission, Ever</div>
+        <div class="impact-desc" data-i18n="index.impact5Desc">One flat monthly plan based on your order volume — never a percentage of your sales. What you pay is what you pay.</div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-icon">💻</div>
+        <div class="impact-title" data-i18n="index.impact6Title">No New Hardware</div>
+        <div class="impact-desc" data-i18n="index.impact6Desc">No billing machines, no kiosks, no POS terminal to buy — iminq runs on the Android phone or tablet, iPhone or iPad, or Windows laptop you already have.</div>
       </div>
     </div>
   </div>
@@ -314,76 +321,38 @@
     />
   </div>
   <div>
-    <div class="section-label">How It Works</div>
-    <h2>Order in four simple steps</h2>
-    <p class="section-sub">No app download required for guests. Just a phone camera and a QR code at the table.</p>
+    <div class="section-label" data-i18n="index.hiwLabel">How It Works</div>
+    <h2 data-i18n="index.hiwH2">Order in four simple steps</h2>
+    <p class="section-sub" data-i18n="index.hiwSub">No app download required for guests. Just a phone camera and a QR code at the table.</p>
     <div class="steps">
       <div class="step">
         <div class="step-num">1</div>
         <div>
-          <h3>Scan the QR Code</h3>
-          <p>Each table has a unique QR code. Guests scan it with their phone camera — no app install needed.</p>
+          <h3 data-i18n="index.step1H3">Scan the QR Code</h3>
+          <p data-i18n="index.step1P">Each table has a unique QR code. Guests scan it with their phone camera — no app install needed.</p>
         </div>
       </div>
       <div class="step">
         <div class="step-num">2</div>
         <div>
-          <h3>Browse &amp; Order</h3>
-          <p>A live digital menu opens instantly. Guests browse, customise, and add items — no rushing, no pressure.</p>
+          <h3 data-i18n="index.step2H3">Browse &amp; Order</h3>
+          <p data-i18n="index.step2P">A live digital menu opens instantly. Guests browse, customise, and add items — no rushing, no pressure.</p>
         </div>
       </div>
       <div class="step">
         <div class="step-num">3</div>
         <div>
-          <h3>Pay Instantly</h3>
-          <p>Pay directly with cash at the counter — no awkward waiting for the bill. Online payment via UPI and card is coming soon in the app.</p>
+          <h3 data-i18n="index.step3H3">Pay Instantly</h3>
+          <p data-i18n="index.step3P">Pay directly with cash at the counter — no awkward waiting for the bill. Online payment via UPI and card is coming soon in the app.</p>
         </div>
       </div>
       <div class="step">
         <div class="step-num">4</div>
         <div>
-          <h3>Kitchen Gets Notified</h3>
-          <p>Orders land directly on the kitchen display the moment they're confirmed. No relay, no errors.</p>
+          <h3 data-i18n="index.step4H3">Kitchen Gets Notified</h3>
+          <p data-i18n="index.step4P">Orders land directly on the kitchen display the moment they're confirmed. No relay, no errors.</p>
         </div>
       </div>
-    </div>
-  </div>
-</div>
-
-<!-- AUDIENCE CARDS with images -->
-<div class="audience">
-  <div class="inner">
-    <div class="section-label">Built For Everyone</div>
-    <h2>Pick your side of the table</h2>
-    <div class="cards">
-      <a href="for-restaurants.html" class="card card-restaurant">
-        <div class="card-img">
-          <img
-            src="https://images.unsplash.com/photo-1642019084045-26e516668025?auto=format&fit=crop&w=700&q=80"
-            alt="QR code on paper at restaurant table"
-          />
-        </div>
-        <div class="card-body">
-          <div class="card-icon">🍽️</div>
-          <h3>I run a restaurant</h3>
-          <p>Handle more orders, reduce wait times, and keep complaints down — even when every seat is taken. iminq keeps your service smooth from open to close.</p>
-          <div class="card-link">See how it helps your restaurant &rarr;</div>
-        </div>
-      </a>
-      <a href="for-customers.html" class="card card-customer">
-        <div class="card-img">
-          <img
-            src="https://images.unsplash.com/photo-1529543544282-ea669407fca3?auto=format&fit=crop&w=700&q=80"
-            alt="Friends enjoying a meal together at a restaurant"
-          />
-        </div>
-        <div class="card-body">
-          <div class="card-icon">📱</div>
-          <h3>I'm a customer</h3>
-          <p>Browse the full menu at your own pace, order the moment you're ready, and track your food live — no waiting, no waving, no hassle.</p>
-          <div class="card-link">See the customer experience &rarr;</div>
-        </div>
-      </a>
     </div>
   </div>
 </div>
@@ -391,39 +360,54 @@
 <!-- FEATURES -->
 <div class="features-section">
   <div style="max-width:1100px; margin:0 auto;">
-    <div class="section-label">Platform Features</div>
-    <h2>Everything in one platform</h2>
-    <p class="section-sub">No piecemeal tools. iminq handles ordering, payments, and kitchen operations end-to-end.</p>
+    <div class="section-label" data-i18n="index.featuresLabel">Platform Features</div>
+    <h2 data-i18n="index.featuresH2">Everything in one platform</h2>
+    <p class="section-sub" data-i18n="index.featuresSub">No piecemeal tools. iminq handles ordering, payments, and kitchen operations end-to-end.</p>
     <div class="features-grid">
       <div class="feature">
         <div class="feature-icon">📲</div>
-        <h4>QR-Based Ordering</h4>
-        <p>Unique per-table QR codes. Works on any smartphone browser — no app needed for guests.</p>
+        <h4 data-i18n="index.feature1H4">QR-Based Ordering</h4>
+        <p data-i18n="index.feature1P">Unique per-table QR codes. Works on any smartphone browser — no app needed for guests.</p>
       </div>
       <div class="feature">
         <div class="feature-icon">💳</div>
-        <h4>Flexible Payments</h4>
-        <p>Direct cash payments supported today, with online UPI and card payments coming soon in the app.</p>
+        <h4 data-i18n="index.feature2H4">Flexible Payments</h4>
+        <p data-i18n="index.feature2P">Direct cash payments supported today, with online UPI and card payments coming soon in the app.</p>
       </div>
       <div class="feature">
         <div class="feature-icon">🔄</div>
-        <h4>Real-Time Order Sync</h4>
-        <p>Order status syncs live between kitchen, staff, and guests via WebSocket.</p>
+        <h4 data-i18n="index.feature3H4">Live Order Sync</h4>
+        <p data-i18n="index.feature3P">Order status updates instantly for kitchen, staff, and guests — everyone sees the same thing, the moment it happens.</p>
       </div>
       <div class="feature">
         <div class="feature-icon">🗂️</div>
-        <h4>Digital Menu Management</h4>
-        <p>Update prices, mark items sold-out, or add a daily special — live in seconds.</p>
+        <h4 data-i18n="index.feature4H4">Smart Menu Management</h4>
+        <p data-i18n="index.feature4P">Update prices, mark items sold-out, or add a daily special — live in seconds.</p>
       </div>
       <div class="feature">
         <div class="feature-icon">👨‍🍳</div>
-        <h4>Staff App</h4>
-        <p>Fully cloud-based — runs on iOS and Android, phones and tablets. Kitchen and service roles each get a tailored view to stay focused and efficient.</p>
+        <h4 data-i18n="index.feature5H4">Staff App</h4>
+        <p data-i18n="index.feature5P">Fully cloud-based — runs on iOS and Android phones and tablets, or as a dedicated app on a Windows laptop. Kitchen and service roles each get a tailored view to stay focused and efficient.</p>
       </div>
       <div class="feature">
         <div class="feature-icon">📊</div>
-        <h4>Admin Dashboard</h4>
-        <p>Full visibility into live orders, revenue, and table status across your location.</p>
+        <h4 data-i18n="index.feature6H4">Admin Dashboard</h4>
+        <p data-i18n="index.feature6P">Full visibility into live orders, revenue, and table status across your location.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🖨️</div>
+        <h4 data-i18n="index.feature7H4">KOT Printing &amp; Kitchen Display</h4>
+        <p data-i18n="index.feature7P">Print physical KOTs on any Bluetooth, USB, or network printer, or run a screen-based kitchen display on a tablet or laptop — mirror it to a bigger screen if you want a wall-mounted display.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">📈</div>
+        <h4 data-i18n="index.feature8H4">Daily Sales Reports, Free</h4>
+        <p data-i18n="index.feature8P">Know your numbers every night — no separate reporting tool to buy or set up.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🚚</div>
+        <h4 data-i18n="index.feature9H4">Built For Any Setup</h4>
+        <p data-i18n="index.feature9P">A full dine-in floor, a takeaway counter, or a food truck window — each ordering point just gets its own QR code.</p>
       </div>
     </div>
   </div>
@@ -431,11 +415,11 @@
 
 <!-- CTA -->
 <section class="cta-section">
-  <h2>Ready to make every service smooth?</h2>
-  <p>Get started with iminq today — no hardware, no complicated setup, just better service from day one.</p>
+  <h2 data-i18n="index.ctaH2">Ready to make every service smooth?</h2>
+  <p data-i18n="index.ctaP">Get started with iminq today — no hardware, no complicated setup, just better service from day one.</p>
   <div class="btn-group" style="justify-content:center;">
-    <a href="download.html" class="btn btn-white">Download the App</a>
-    <a href="for-restaurants.html" class="btn btn-outline">Learn More</a>
+    <a href="download.html" class="btn btn-white" data-i18n="index.ctaBtn1">Download the App</a>
+    <a href="for-restaurants.html" class="btn btn-outline" data-i18n="index.ctaBtn2">Learn More</a>
   </div>
 </section>
 
@@ -443,13 +427,17 @@
 <footer>
   <div class="footer-logo"><span class="li">i</span><span class="lm">m</span><span class="lin">in</span><span class="lq">q</span></div>
   <div>
-    <a href="index.html">Home</a>
-    <a href="for-restaurants.html">Restaurants</a>
-    <a href="for-customers.html">Customers</a>
-    <a href="download.html">Download</a>
+    <a href="index.html" data-i18n="common.footerHome">Home</a>
+    <a href="for-restaurants.html" data-i18n="common.footerRestaurants">Restaurants</a>
+    <a href="for-customers.html" data-i18n="common.footerCustomers">Customers</a>
+    <a href="download.html" data-i18n="common.footerDownload">Download</a>
+    <a href="contact.html" data-i18n="common.navContact">Contact</a>
   </div>
-  <p style="margin-top:20px">&copy; 2025 iminq. All rights reserved.</p>
+  <p style="margin-top:20px" data-i18n="common.footerCopyright">&copy; 2025 iminq. All rights reserved.</p>
 </footer>
+
+<script src="i18n-data.js"></script>
+<script src="i18n.js"></script>
 
 </body>
 </html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact iminq — Talk to Us</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230F172A'/><text x='4' y='24' font-family='Arial Black,sans-serif' font-weight='900' font-size='22' fill='%23F97316'>i</text><text x='13' y='24' font-family='Arial Black,sans-serif' font-weight='900' font-size='22' fill='%234ADE80'>q</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="common.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:        #1B5E3B;
+      --green-mid:    #2E8B57;
+      --green-pale:   #ECFDF5;
+      --green-border: #A7F3D0;
+      --orange:       #F97316;
+      --orange-dark:  #EA580C;
+      --dark:         #0F172A;
+      --mid:          #334155;
+      --muted:        #64748B;
+      --bg:           #F8FAFC;
+      --white:        #FFFFFF;
+      --border:       #E2E8F0;
+      --red:          #DC2626;
+      --red-pale:     #FEF2F2;
+      --red-border:   #FECACA;
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Noto Sans Kannada', sans-serif;
+      background: var(--bg); color: var(--dark); line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 56px; z-index: 100;
+      background: rgba(255,255,255,0.97); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 40px; display: flex; align-items: center; justify-content: space-between; height: 64px;
+    }
+    .logo { font-size: 1.5rem; font-weight: 800; text-decoration: none; letter-spacing: -0.5px; }
+    .logo .li, .logo .lin { color: var(--orange); }
+    .logo .lm, .logo .lq  { color: var(--green); }
+    nav ul { list-style: none; display: flex; gap: 4px; }
+    nav ul a {
+      text-decoration: none; color: var(--mid); font-size: 0.88rem; font-weight: 500;
+      padding: 8px 14px; border-radius: 8px; transition: background 0.15s;
+    }
+    nav ul a:hover { background: var(--bg); color: var(--dark); }
+    nav ul a.active { font-weight: 700; color: var(--green); }
+    .nav-cta { background: var(--orange) !important; color: var(--white) !important; border-radius: 8px !important; }
+    .nav-cta:hover { background: var(--orange-dark) !important; }
+
+    /* ── HERO ── */
+    .hero { text-align: center; padding: 64px 24px 8px; }
+    .hero-badge {
+      display: inline-block; background: var(--green-pale); color: var(--green);
+      border: 1px solid var(--green-border);
+      padding: 6px 16px; border-radius: 100px; font-size: 0.8rem; font-weight: 600;
+      margin-bottom: 20px;
+    }
+    h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); font-weight: 800; letter-spacing: -1px; margin-bottom: 14px; color: var(--dark); }
+    .hero-sub { font-size: 0.98rem; color: var(--muted); max-width: 480px; margin: 0 auto; line-height: 1.72; }
+
+    /* ── CONTACT LAYOUT ── */
+    .contact-wrap {
+      max-width: 900px; margin: 0 auto; padding: 48px 24px 96px;
+      display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px; align-items: start;
+    }
+
+    /* ── DIRECT CHANNELS ── */
+    .channels { display: flex; flex-direction: column; gap: 14px; }
+    .channel {
+      background: var(--white); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px 20px; display: flex; gap: 14px; align-items: flex-start;
+    }
+    .channel-icon {
+      width: 40px; height: 40px; border-radius: 10px; background: var(--green-pale);
+      display: flex; align-items: center; justify-content: center; font-size: 1.15rem; flex-shrink: 0;
+    }
+    .channel h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 3px; }
+    .channel a, .channel p { font-size: 0.85rem; color: var(--mid); text-decoration: none; line-height: 1.55; }
+    .channel a:hover { color: var(--green); text-decoration: underline; }
+
+    /* ── FORM ── */
+    .form-card { background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 28px 26px; }
+    .form-card h2 { font-size: 1.15rem; font-weight: 800; margin-bottom: 6px; letter-spacing: -0.3px; }
+    .form-card .form-sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 22px; }
+    .field { margin-bottom: 16px; }
+    .field label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--mid); margin-bottom: 6px; }
+    .field input, .field textarea {
+      width: 100%; border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px 14px; font-size: 0.92rem; font-family: inherit; color: var(--dark);
+      background: var(--bg); transition: border-color 0.15s;
+    }
+    .field input:focus, .field textarea:focus { outline: none; border-color: var(--green); background: var(--white); }
+    .field textarea { resize: vertical; min-height: 110px; }
+    /* Honeypot — visually and functionally hidden from real visitors, still in the tab/DOM flow for bots that fill every field programmatically. */
+    .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+    .submit-btn {
+      width: 100%; background: var(--green); color: var(--white); border: none;
+      padding: 14px 20px; border-radius: 10px; font-size: 0.95rem; font-weight: 700;
+      cursor: pointer; transition: background 0.15s, transform 0.15s;
+    }
+    .submit-btn:hover:not(:disabled) { background: var(--green-mid); transform: translateY(-1px); }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .form-status { margin-top: 14px; padding: 12px 14px; border-radius: 10px; font-size: 0.85rem; display: none; }
+    .form-status.success { display: block; background: var(--green-pale); color: var(--green); border: 1px solid var(--green-border); }
+    .form-status.error { display: block; background: var(--red-pale); color: var(--red); border: 1px solid var(--red-border); }
+
+    footer { background: var(--dark); color: #94A3B8; padding: 40px 24px; text-align: center; font-size: 0.84rem; }
+    footer a { color: #CBD5E1; text-decoration: none; margin: 0 12px; }
+    footer a:hover { color: white; }
+    .footer-logo { font-size: 1.25rem; font-weight: 800; color: white; margin-bottom: 16px; display: inline-block; }
+    .footer-logo .li, .footer-logo .lin { color: var(--orange); }
+    .footer-logo .lm, .footer-logo .lq  { color: #86EFAC; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 720px) {
+      .contact-wrap { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      nav ul { display: none; }
+      nav { position: static; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="lang-bar">
+  <div class="lang-bar-inner">
+    <span class="lang-bar-label">🌐 <span data-i18n="common.langBarLabel">Language</span>:</span>
+    <div class="lang-options">
+      <button class="lang-btn" data-lang="en">English</button>
+      <button class="lang-btn" data-lang="hi">हिंदी</button>
+      <button class="lang-btn" data-lang="te">తెలుగు</button>
+      <button class="lang-btn" data-lang="kn">ಕನ್ನಡ</button>
+      <button class="lang-btn" data-lang="mr">मराठी</button>
+    </div>
+  </div>
+</div>
+
+<nav>
+  <a class="logo" href="index.html"><span class="li">i</span><span class="lm">m</span><span class="lin">in</span><span class="lq">q</span></a>
+  <ul>
+    <li><a href="for-restaurants.html" data-i18n="common.navRestaurants">For Restaurants</a></li>
+    <li><a href="for-customers.html" data-i18n="common.navCustomers">For Customers</a></li>
+    <li><a href="contact.html" class="active" data-i18n="common.navContact">Contact</a></li>
+    <li><a href="download.html" class="nav-cta" data-i18n="common.navGetApp">Get the App</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge" data-i18n="contact.heroBadge">We're happy to help</div>
+  <h1 data-i18n="contact.heroH1">Have a question? Talk to us.</h1>
+  <p class="hero-sub" data-i18n="contact.heroSub">Whether you're deciding on a plan, need a custom quote, or just want to see it in action first — reach out and we'll get back to you.</p>
+</section>
+
+<div class="contact-wrap">
+  <!-- DIRECT CHANNELS -->
+  <div class="channels">
+    <div class="channel">
+      <div class="channel-icon">✉️</div>
+      <div>
+        <h4 data-i18n="contact.emailLabel">Email</h4>
+        <a href="mailto:contact@iminq.com">contact@iminq.com</a>
+      </div>
+    </div>
+    <div class="channel">
+      <div class="channel-icon">⏱️</div>
+      <div>
+        <h4 data-i18n="contact.responseLabel">Response time</h4>
+        <p data-i18n="contact.responseText">We usually reply within one business day.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORM -->
+  <div class="form-card">
+    <h2 data-i18n="contact.formH2">Send us a message</h2>
+    <p class="form-sub" data-i18n="contact.formSub">Fill this in and we'll email you back directly.</p>
+    <form id="contact-form" novalidate>
+      <div class="field">
+        <label for="cf-name" data-i18n="contact.nameLabel">Your name</label>
+        <input type="text" id="cf-name" name="name" required maxlength="100" autocomplete="name" />
+      </div>
+      <div class="field">
+        <label for="cf-email" data-i18n="contact.emailFieldLabel">Email address</label>
+        <input type="email" id="cf-email" name="email" required maxlength="254" autocomplete="email" />
+      </div>
+      <div class="field">
+        <label for="cf-phone" data-i18n="contact.phoneLabel">Phone number (optional)</label>
+        <input type="tel" id="cf-phone" name="phone" maxlength="20" autocomplete="tel" />
+      </div>
+      <div class="field">
+        <label for="cf-message" data-i18n="contact.messageLabel">Your message</label>
+        <textarea id="cf-message" name="message" required maxlength="2000"></textarea>
+      </div>
+      <!-- Honeypot: real visitors never see or fill this. Any bot that fills every input trips it. -->
+      <div class="field hp-field" aria-hidden="true">
+        <label for="cf-company">Company</label>
+        <input type="text" id="cf-company" name="company" tabindex="-1" autocomplete="off" />
+      </div>
+      <button type="submit" class="submit-btn" id="cf-submit" data-i18n="contact.submitBtn">Send Message</button>
+      <div class="form-status" id="cf-status"></div>
+    </form>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo"><span class="li">i</span><span class="lm">m</span><span class="lin">in</span><span class="lq">q</span></div>
+  <div>
+    <a href="index.html" data-i18n="common.footerHome">Home</a>
+    <a href="for-restaurants.html" data-i18n="common.footerRestaurants">Restaurants</a>
+    <a href="for-customers.html" data-i18n="common.footerCustomers">Customers</a>
+    <a href="download.html" data-i18n="common.footerDownload">Download</a>
+    <a href="contact.html" data-i18n="common.navContact">Contact</a>
+  </div>
+  <p style="margin-top:20px" data-i18n="common.footerCopyright">&copy; 2025 iminq. All rights reserved.</p>
+</footer>
+
+<script src="i18n-data.js"></script>
+<script src="i18n.js"></script>
+<script src="contact-form.js"></script>
+
+</body>
+</html>

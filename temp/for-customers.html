@@ -6,7 +6,8 @@
   <title>iminq for Customers — Order, Track &amp; Pay at Your Table</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230F172A'/><text x='4' y='24' font-family='Arial Black,sans-serif' font-weight='900' font-size='22' fill='%23F97316'>i</text><text x='13' y='24' font-family='Arial Black,sans-serif' font-weight='900' font-size='22' fill='%234ADE80'>q</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="common.css" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -27,11 +28,14 @@
       --border:       #E2E8F0;
     }
 
-    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--dark); line-height: 1.6; }
+    body {
+      font-family: 'Inter', 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Noto Sans Kannada', sans-serif;
+      background: var(--bg); color: var(--dark); line-height: 1.6;
+    }
 
     /* ── NAV ── */
     nav {
-      position: sticky; top: 0; z-index: 100;
+      position: sticky; top: 56px; z-index: 100;
       background: rgba(255,255,255,0.97); backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       padding: 0 40px; display: flex; align-items: center; justify-content: space-between; height: 64px;
@@ -185,32 +189,49 @@
       .pay-wrap { grid-template-columns: 1fr; gap: 40px; }
       .pay-image { display: none; }
     }
-    @media (max-width: 640px) { nav ul { display: none; } }
+    @media (max-width: 640px) {
+      nav ul { display: none; }
+      nav { position: static; }
+    }
   </style>
 </head>
 <body>
 
+<div class="lang-bar">
+  <div class="lang-bar-inner">
+    <span class="lang-bar-label">🌐 <span data-i18n="common.langBarLabel">Language</span>:</span>
+    <div class="lang-options">
+      <button class="lang-btn" data-lang="en">English</button>
+      <button class="lang-btn" data-lang="hi">हिंदी</button>
+      <button class="lang-btn" data-lang="te">తెలుగు</button>
+      <button class="lang-btn" data-lang="kn">ಕನ್ನಡ</button>
+      <button class="lang-btn" data-lang="mr">मराठी</button>
+    </div>
+  </div>
+</div>
+
 <nav>
   <a class="logo" href="index.html"><span class="li">i</span><span class="lm">m</span><span class="lin">in</span><span class="lq">q</span></a>
   <ul>
-    <li><a href="for-restaurants.html">For Restaurants</a></li>
-    <li><a href="for-customers.html" class="active">For Customers</a></li>
-    <li><a href="download.html" class="nav-cta">Get the App</a></li>
+    <li><a href="for-restaurants.html" data-i18n="common.navRestaurants">For Restaurants</a></li>
+    <li><a href="for-customers.html" class="active" data-i18n="common.navCustomers">For Customers</a></li>
+    <li><a href="contact.html" data-i18n="common.navContact">Contact</a></li>
+    <li><a href="download.html" class="nav-cta" data-i18n="common.navGetApp">Get the App</a></li>
   </ul>
 </nav>
 
 <!-- HERO — split -->
 <section class="hero">
   <div class="hero-content">
-    <div class="hero-badge">📱 For Restaurant Guests</div>
-    <h1>No waiting, no hassle —<br /><em>just great dining</em></h1>
-    <p class="hero-sub">
+    <div class="hero-badge" data-i18n="customers.heroBadge">📱 For Restaurant Guests</div>
+    <h1><span data-i18n="customers.heroTitle1">No waiting, no hassle —</span><br /><em data-i18n="customers.heroTitle2">just great dining</em></h1>
+    <p class="hero-sub" data-i18n="customers.heroSub">
       Scan the QR code at your table, browse at your own pace, and order when you're ready.
       No flagging down waiters, no waiting for the bill — a smooth experience every time.
     </p>
     <div class="btn-group">
-      <a href="download.html" class="btn btn-primary">Download Customer App</a>
-      <a href="index.html" class="btn btn-secondary">Learn More</a>
+      <a href="download.html" class="btn btn-primary" data-i18n="customers.btn1">Download Customer App</a>
+      <a href="index.html" class="btn btn-secondary" data-i18n="customers.btn2">Learn More</a>
     </div>
   </div>
   <div class="hero-image">
@@ -230,48 +251,48 @@
     />
   </div>
   <div class="journey-right">
-    <div class="section-label">Your Experience</div>
-    <h2>From scan to satisfied</h2>
-    <p class="section-sub">iminq puts you in control from the moment you sit down — no rushing, no friction.</p>
+    <div class="section-label" data-i18n="customers.journeyLabel">Your Experience</div>
+    <h2 data-i18n="customers.journeyH2">From scan to satisfied</h2>
+    <p class="section-sub" data-i18n="customers.journeySub">iminq puts you in control from the moment you sit down — no rushing, no friction.</p>
     <div class="journey">
       <div class="journey-step">
         <div class="journey-num">1</div>
         <div class="journey-content">
-          <h3>Scan the QR code on your table</h3>
-          <p>Your phone camera picks it up instantly. A clean, live menu loads right in your browser.</p>
-          <span class="journey-tag">No app install required</span>
+          <h3 data-i18n="customers.j1H3">Scan the QR code on your table</h3>
+          <p data-i18n="customers.j1P">Your phone camera picks it up instantly. A clean, live menu loads right in your browser.</p>
+          <span class="journey-tag" data-i18n="customers.j1Tag">No app install required</span>
         </div>
       </div>
       <div class="journey-step">
         <div class="journey-num">2</div>
         <div class="journey-content">
-          <h3>Browse the full, live menu</h3>
-          <p>See photos, descriptions, and prices. Sold-out items update in real-time.</p>
-          <span class="journey-tag">Always up to date</span>
+          <h3 data-i18n="customers.j2H3">Browse the full, live menu</h3>
+          <p data-i18n="customers.j2P">See photos, descriptions, and prices. Sold-out items update in real-time.</p>
+          <span class="journey-tag" data-i18n="customers.j2Tag">Always up to date</span>
         </div>
       </div>
       <div class="journey-step">
         <div class="journey-num">3</div>
         <div class="journey-content">
-          <h3>Add items &amp; customise</h3>
-          <p>Take as long as you like. No pressure, no hovering notepad.</p>
-          <span class="journey-tag">Order at your own pace</span>
+          <h3 data-i18n="customers.j3H3">Add items &amp; customise</h3>
+          <p data-i18n="customers.j3P">Take as long as you like. No pressure, no hovering notepad.</p>
+          <span class="journey-tag" data-i18n="customers.j3Tag">Order at your own pace</span>
         </div>
       </div>
       <div class="journey-step">
         <div class="journey-num">4</div>
         <div class="journey-content">
-          <h3>Pay your way</h3>
-          <p>Pay directly with cash at the counter — UPI and card payments are coming soon right in the app.</p>
-          <span class="journey-tag">Flexible payment</span>
+          <h3 data-i18n="customers.j4H3">Pay your way</h3>
+          <p data-i18n="customers.j4P">Pay directly with cash at the counter — UPI and card payments are coming soon right in the app.</p>
+          <span class="journey-tag" data-i18n="customers.j4Tag">Flexible payment</span>
         </div>
       </div>
       <div class="journey-step">
         <div class="journey-num">5</div>
         <div class="journey-content">
-          <h3>Track your order live</h3>
-          <p>Watch status update from kitchen to ready — no mystery about where your food is.</p>
-          <span class="journey-tag">Real-time tracking</span>
+          <h3 data-i18n="customers.j5H3">Track your order live</h3>
+          <p data-i18n="customers.j5P">Watch status update from kitchen to ready — no mystery about where your food is.</p>
+          <span class="journey-tag" data-i18n="customers.j5Tag">Real-time tracking</span>
         </div>
       </div>
     </div>
@@ -281,38 +302,43 @@
 <!-- PERKS -->
 <div class="perks">
   <div class="inner">
-    <div class="section-label">Why Guests Love It</div>
-    <h2>A dining experience designed for you</h2>
+    <div class="section-label" data-i18n="customers.perksLabel">Why Guests Love It</div>
+    <h2 data-i18n="customers.perksH2">A dining experience designed for you</h2>
     <div class="perks-grid">
       <div class="perk">
         <div class="perk-icon">⏰</div>
-        <h4>No waiting to order</h4>
-        <p>Order the moment you're ready — not when a waiter happens to pass by.</p>
+        <h4 data-i18n="customers.perk1H4">No waiting to order</h4>
+        <p data-i18n="customers.perk1P">Order the moment you're ready — not when a waiter happens to pass by.</p>
       </div>
       <div class="perk">
         <div class="perk-icon">🤫</div>
-        <h4>No awkward flag-downs</h4>
-        <p>Just tap and your order goes straight to the kitchen. No eye contact required.</p>
+        <h4 data-i18n="customers.perk2H4">No awkward flag-downs</h4>
+        <p data-i18n="customers.perk2P">Just tap and your order goes straight to the kitchen. No eye contact required.</p>
       </div>
       <div class="perk">
         <div class="perk-icon">📖</div>
-        <h4>Browse at your own pace</h4>
-        <p>Take your time, read every description, decide together. No one is rushing you.</p>
+        <h4 data-i18n="customers.perk3H4">Browse at your own pace</h4>
+        <p data-i18n="customers.perk3P">Take your time, read every description, decide together. No one is rushing you.</p>
       </div>
       <div class="perk">
         <div class="perk-icon">✅</div>
-        <h4>Your order, exactly right</h4>
-        <p>You type what you want — no miscommunication, no "I thought you said no onions."</p>
+        <h4 data-i18n="customers.perk4H4">Your order, exactly right</h4>
+        <p data-i18n="customers.perk4P">You type what you want — no miscommunication, no "I thought you said no onions."</p>
       </div>
       <div class="perk">
         <div class="perk-icon">💸</div>
-        <h4>No waiting for the bill</h4>
-        <p>Pay from your phone whenever you're ready. No hunting for a waiter to bring the check.</p>
+        <h4 data-i18n="customers.perk5H4">No waiting for the bill</h4>
+        <p data-i18n="customers.perk5P">Pay from your phone whenever you're ready. No hunting for a waiter to bring the check.</p>
       </div>
       <div class="perk">
         <div class="perk-icon">📡</div>
-        <h4>Live order tracking</h4>
-        <p>Watch your order status update from kitchen to your table — in real-time.</p>
+        <h4 data-i18n="customers.perk6H4">Live order tracking</h4>
+        <p data-i18n="customers.perk6P">Watch your order status update from kitchen to your table — in real-time.</p>
+      </div>
+      <div class="perk">
+        <div class="perk-icon">🎫</div>
+        <h4 data-i18n="customers.perk7H4">Quick pickup, no line</h4>
+        <p data-i18n="customers.perk7P">Ordering from a counter or a food truck? You get a simple 4-digit code — show it, grab your order, done.</p>
       </div>
     </div>
   </div>
@@ -322,29 +348,29 @@
 <div class="pay">
   <div class="pay-wrap">
     <div class="pay-left">
-      <div class="section-label">Payment Options</div>
-      <h2>Pay however you like</h2>
-      <p class="section-sub">Direct cash payments are supported today, with online payment coming soon right in the app.</p>
+      <div class="section-label" data-i18n="customers.payLabel">Payment Options</div>
+      <h2 data-i18n="customers.payH2">Pay however you like</h2>
+      <p class="section-sub" data-i18n="customers.paySub">Direct cash payments are supported today, with online payment coming soon right in the app.</p>
       <div class="pay-methods">
         <div class="pay-method">
           <div class="pay-method-icon">💵</div>
           <div>
-            <h4>Cash</h4>
-            <p>Pay at the counter when you're ready — supported today at every restaurant.</p>
+            <h4 data-i18n="customers.payCashH4">Cash</h4>
+            <p data-i18n="customers.payCashP">Pay at the counter when you're ready — supported today at every restaurant.</p>
           </div>
         </div>
         <div class="pay-method">
           <div class="pay-method-icon">🇮🇳</div>
           <div>
-            <h4>UPI <span style="opacity:0.6; font-weight:600; font-size:0.75em;">(Coming soon)</span></h4>
-            <p>GPay, PhonePe, Paytm — instant and familiar, directly in the app.</p>
+            <h4><span data-i18n="customers.payUpiH4">UPI</span> <span style="opacity:0.6; font-weight:600; font-size:0.75em;" data-i18n="customers.payUpiComingSoon">(Coming soon)</span></h4>
+            <p data-i18n="customers.payUpiP">GPay, PhonePe, Paytm — instant and familiar, directly in the app.</p>
           </div>
         </div>
         <div class="pay-method">
           <div class="pay-method-icon">💳</div>
           <div>
-            <h4>Card <span style="opacity:0.6; font-weight:600; font-size:0.75em;">(Coming soon)</span></h4>
-            <p>Credit &amp; debit card payments via a secure gateway, directly in the app.</p>
+            <h4><span data-i18n="customers.payCardH4">Card</span> <span style="opacity:0.6; font-weight:600; font-size:0.75em;" data-i18n="customers.payCardComingSoon">(Coming soon)</span></h4>
+            <p data-i18n="customers.payCardP">Credit &amp; debit card payments via a secure gateway, directly in the app.</p>
           </div>
         </div>
       </div>
@@ -362,36 +388,40 @@
 <div class="noapp">
   <div class="inner">
     <div class="big-icon">📷</div>
-    <div class="section-label" style="display:flex;justify-content:center;">Works Without an App</div>
-    <h2>Just your phone camera</h2>
-    <p>
+    <div class="section-label" style="display:flex;justify-content:center;" data-i18n="customers.noappLabel">Works Without an App</div>
+    <h2 data-i18n="customers.noappH2">Just your phone camera</h2>
+    <p data-i18n="customers.noappP">
       Scan the table's QR code and the iminq menu opens instantly in your browser.
       No download, no sign-up required. The Customer App adds order history, one-tap reordering, and push notifications.
     </p>
-    <a href="download.html" class="btn btn-green">Download Customer App</a>
+    <a href="download.html" class="btn btn-green" data-i18n="customers.noappBtn">Download Customer App</a>
   </div>
 </div>
 
 <!-- CTA -->
 <section class="cta-section">
-  <h2>Your best dining experience starts here</h2>
-  <p>Download the iminq customer app for order history, one-tap reordering, and live tracking at every visit.</p>
+  <h2 data-i18n="customers.ctaH2">Your best dining experience starts here</h2>
+  <p data-i18n="customers.ctaP">Download the iminq customer app for order history, one-tap reordering, and live tracking at every visit.</p>
   <div class="btn-group" style="justify-content:center;">
-    <a href="download.html" class="btn btn-white">Download for Free</a>
-    <a href="for-restaurants.html" class="btn btn-outline">For Restaurant Owners</a>
+    <a href="download.html" class="btn btn-white" data-i18n="customers.ctaBtn1">Download for Free</a>
+    <a href="for-restaurants.html" class="btn btn-outline" data-i18n="customers.ctaBtn2">For Restaurant Owners</a>
   </div>
 </section>
 
 <footer>
   <div class="footer-logo"><span class="li">i</span><span class="lm">m</span><span class="lin">in</span><span class="lq">q</span></div>
   <div>
-    <a href="index.html">Home</a>
-    <a href="for-restaurants.html">Restaurants</a>
-    <a href="for-customers.html">Customers</a>
-    <a href="download.html">Download</a>
+    <a href="index.html" data-i18n="common.footerHome">Home</a>
+    <a href="for-restaurants.html" data-i18n="common.footerRestaurants">Restaurants</a>
+    <a href="for-customers.html" data-i18n="common.footerCustomers">Customers</a>
+    <a href="download.html" data-i18n="common.footerDownload">Download</a>
+    <a href="contact.html" data-i18n="common.navContact">Contact</a>
   </div>
-  <p style="margin-top:20px">&copy; 2025 iminq. All rights reserved.</p>
+  <p style="margin-top:20px" data-i18n="common.footerCopyright">&copy; 2025 iminq. All rights reserved.</p>
 </footer>
+
+<script src="i18n-data.js"></script>
+<script src="i18n.js"></script>
 
 </body>
 </html>
