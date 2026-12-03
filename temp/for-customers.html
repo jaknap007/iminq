@@ -9,6 +9,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="common.css" />
   <style>
+    html { scroll-behavior: smooth; }
+    #journey { scroll-margin-top: 80px; }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
@@ -231,7 +233,7 @@
     </p>
     <div class="btn-group">
       <a href="download.html" class="btn btn-primary" data-i18n="customers.btn1">Download Customer App</a>
-      <a href="index.html" class="btn btn-secondary" data-i18n="customers.btn2">Learn More</a>
+      <a href="#journey" class="btn btn-secondary" data-i18n="customers.btn2">Learn More</a>
     </div>
   </div>
   <div class="hero-image">
@@ -243,7 +245,7 @@
 </section>
 
 <!-- JOURNEY — split with image -->
-<div class="journey-wrap">
+<div class="journey-wrap" id="journey">
   <div class="journey-image">
     <img
       src="https://images.unsplash.com/photo-1642019084045-26e516668025?q=80&w=627&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
