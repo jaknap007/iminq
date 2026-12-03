@@ -77,15 +77,39 @@
     }
   }
 
+  function initNavToggle() {
+    var nav = document.querySelector('nav');
+    var list = nav && nav.querySelector('ul');
+    if (!nav || !list) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'nav-toggle';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-label', window.iminqT ? window.iminqT('common.navMenu') : 'Menu');
+    btn.textContent = '\u2630';
+    nav.appendChild(btn);
+    function setOpen(open) {
+      nav.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? '\u2715' : '\u2630';
+    }
+    btn.addEventListener('click', function () { setOpen(!nav.classList.contains('open')); });
+    list.addEventListener('click', function (evt) { if (evt.target.closest('a')) setOpen(false); });
+    document.addEventListener('keydown', function (evt) { if (evt.key === 'Escape') setOpen(false); });
+  }
+
   function init() {
     i18nNodes = document.querySelectorAll('[data-i18n]');
     langButtons = document.querySelectorAll('.lang-btn');
 
     applyLanguage(getSavedLanguage());
+    initNavToggle();
+    document.querySelectorAll('.nav-toggle').forEach(function (b) { b.setAttribute('aria-label', window.iminqT('common.navMenu')); });
 
     for (var i = 0; i < langButtons.length; i++) {
       langButtons[i].addEventListener('click', function (evt) {
         applyLanguage(evt.currentTarget.getAttribute('data-lang'));
+        document.querySelectorAll('.nav-toggle').forEach(function (b) { b.setAttribute('aria-label', window.iminqT('common.navMenu')); });
       });
     }
   }

@@ -29,3 +29,22 @@
 @media (max-width: 640px) {
   .lang-bar-inner { justify-content: flex-start; }
 }
+
+/* Mobile navigation toggle (button is injected by i18n.js) */
+.nav-toggle { display: none; }
+@media (max-width: 640px) {
+  .nav-toggle {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; border: 1px solid var(--border); background: var(--white);
+    border-radius: 8px; font-size: 1.3rem; line-height: 1; cursor: pointer; color: var(--dark);
+  }
+  nav { padding: 0 16px !important; }
+  nav.open { position: relative !important; }
+  nav.open ul {
+    display: flex; flex-direction: column; gap: 4px;
+    position: absolute; top: 100%; left: 0; right: 0; z-index: 100;
+    background: var(--white); border-bottom: 1px solid var(--border);
+    padding: 8px 16px 16px; box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+  }
+  nav.open ul a { display: block; padding: 14px; min-height: 44px; }
+}
